@@ -45,7 +45,12 @@ void main() {
        in GLSL 100, so we passed in the normal matrix. */
     fragNormal = normalize(mat3(normalMatrix) * inNormal);
 
+    // todo: don't make fragPosition a 3 directions vector and then
+    // add the fourth direction back in to compute fragPosition and
+    // then make the output back into a three dimensional vector
     fragPosition = vec3(model * vec4(inPosition, 1.0));
     fragPosLightSpace = projViewLight * vec4(fragPosition, 1.0);
+
+    // todo: don't recalculate position var, olready done with fragPosition calculation
     gl_Position = projView * model * vec4(inPosition, 1.0);
 }

@@ -87,21 +87,25 @@ namespace testZ {
             auto const &quad2Data = findModelsAndTextures("Cube1");
             m_ref2 = m_levelDrawer.addObject(quad2Data.models[0], getFirstTexture(quad2Data));
 
-            m_m2 = glm::scale(glm::mat4(1.0f), glm::vec3{m_height/100.0f, m_height/20.0f, (-m_mazeFloorZ)/2});
-            m_m2 = glm::translate(glm::mat4(1.0f), glm::vec3{m_width/6, 0.0f, maxZ}) * m_m2;
+            // +x
+            m_m2 = glm::scale(glm::mat4(1.0f), glm::vec3{m_height/100.0f, m_height/20.0f, -m_mazeFloorZ/10.0});
+            m_m2 = glm::translate(glm::mat4(1.0f), glm::vec3{m_width/6, 0.0f, -m_mazeFloorZ/10.0 + m_mazeFloorZ}) * m_m2;
             m_ref2data = m_levelDrawer.addModelMatrixForObject(m_ref2, m_m2);
 
-            m_m2 = glm::scale(glm::mat4(1.0f), glm::vec3{m_height/20.0f, m_height/100.0f, (-m_mazeFloorZ)/2});
-            m_m2 = glm::translate(glm::mat4(1.0f), glm::vec3{0.0f, m_width/6, maxZ}) * m_m2;
+            // +y
+            m_m2 = glm::scale(glm::mat4(1.0f), glm::vec3{m_height/20.0, m_height/100.0f, -m_mazeFloorZ/10.0});
+            m_m2 = glm::translate(glm::mat4(1.0f), glm::vec3{0.0f, m_width/6, -m_mazeFloorZ/10.0 + m_mazeFloorZ}) * m_m2;
             m_ref2data = m_levelDrawer.addModelMatrixForObject(m_ref2, m_m2);
 
-            m_m2 = glm::scale(glm::mat4(1.0f), glm::vec3{m_height/100.0f, m_height/20.0f, (-m_mazeFloorZ)/2});
-            m_m2 = glm::translate(glm::mat4(1.0f), glm::vec3{-m_width/6, 0.0f, maxZ}) * m_m2;
-            m_ref2data = m_levelDrawer.addModelMatrixForObject(m_ref2, m_m2);
+            /* -x */
+            //m_m2 = glm::scale(glm::mat4(1.0f), glm::vec3{m_height/100.0f, m_height/20.0f, (-m_mazeFloorZ)/2});
+            //m_m2 = glm::translate(glm::mat4(1.0f), glm::vec3{-m_width/6, 0.0f, maxZ}) * m_m2;
+            //m_ref2data = m_levelDrawer.addModelMatrixForObject(m_ref2, m_m2);
 
-            m_m2 = glm::scale(glm::mat4(1.0f), glm::vec3{m_height/20.0f, m_height/100.0f, (-m_mazeFloorZ)/2});
-            m_m2 = glm::translate(glm::mat4(1.0f), glm::vec3{0.0f, -m_width/6, maxZ}) * m_m2;
-            m_ref2data = m_levelDrawer.addModelMatrixForObject(m_ref2, m_m2);
+            /* -y */
+            //m_m2 = glm::scale(glm::mat4(1.0f), glm::vec3{m_height/20.0f, m_height/100.0f, (-m_mazeFloorZ)/2});
+            //m_m2 = glm::translate(glm::mat4(1.0f), glm::vec3{0.0f, -m_width/6, maxZ}) * m_m2;
+            //m_ref2data = m_levelDrawer.addModelMatrixForObject(m_ref2, m_m2);
 
             /*
             auto const &quad3Data = findModelsAndTextures("Quad3");
@@ -129,7 +133,7 @@ namespace testZ {
             m_levelDrawer.addModelMatrixForObject(ref3, m3);*/
 
             renderDetails::ParametersDark parameters(m_mazeFloorZ, m_width, m_height,
-                                                     ballRadiusEstimate(m_width, m_height));
+                                                     /*ballRadiusEstimate(m_width, m_height)*/ m_mazeFloorZ/80.0);
 
             parameters.pushBackLightSource(0.0f, 0.0f, true);
 

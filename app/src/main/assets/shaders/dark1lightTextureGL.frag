@@ -88,7 +88,6 @@ float diffuse(vec3 lightPos,
     if (inLight == 1) {
         float rSquaredMultiplier = 1.0;
         float smallValue = 1.0;
-
         diff =  max(dot(fragNormal, -lightDirection), 0.0);
         float rSquared = max(dot(lightToFrag, lightToFrag), smallValue);
         diff = diff/(rSquaredMultiplier * rSquared);
@@ -97,15 +96,22 @@ float diffuse(vec3 lightPos,
     return diff;
 }
 
+// todo: remove comments and debug code.
+// renderDetails/dark/renderDetails.hpp Changed view point back to the light source - now shadow map is the clear color.
+// check to see if the shadow map view point is above the maze in z for some reason.  The images look that could be the case.
+// checked out light vector position: in C++ it is  -1.05... but in GLSL, the z value is 0 (I normalized the light vector first).  Look into why that is.
+// The value of lightPos1 has not been multiplied by the projection/view matrices.  Needs to be looked into
 void main() {
-/*
-    gl_FragColor = texture2D(texDark1Right, fragTexCoord);
-    return;
-   */
+    //gl_FragColor = texture2D(texDark1Right, fragTexCoord);
+    //vec3 viewVec = normalize(lightPos1);
+    //gl_FragColor = vec4(vec3(viewVec.z), 1.0);
+    //return;
 
     float diff = diffuse(lightPos1, fragPosLightSpace1Up, fragPosLightSpace1Left,
         fragPosLightSpace1Down, fragPosLightSpace1Right,
         texDark1Up, texDark1Left, texDark1Down, texDark1Right);
 
     gl_FragColor = vec4(diff, diff, diff, 1.0) * texture2D(texSampler, fragTexCoord);
+/*
+   */
 }
