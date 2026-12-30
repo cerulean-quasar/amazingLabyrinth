@@ -71,6 +71,8 @@ public class ChooseLevelAdaptor extends RecyclerView.Adapter<RecyclerView.ViewHo
                 le.filename = m_reader.nextString();
             } else if (key.equals("Description")) {
                 le.description = m_reader.nextString();
+            } else {
+                m_reader.skipValue();
             }
         }
         m_reader.endObject();
@@ -92,18 +94,25 @@ public class ChooseLevelAdaptor extends RecyclerView.Adapter<RecyclerView.ViewHo
         m_reader = new JsonReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8));
         try {
             m_reader.beginObject();
-            String key = m_reader.nextName();
-            while (!key.equals("Levels")) {
+            boolean foundLevels = false;
+            while (m_reader.hasNext()) {
+                if ("Levels".equals(m_reader.nextName())) {
+                    foundLevels = true;
+                    break;
+                }
                 m_reader.skipValue();
-                key = m_reader.nextName();
+            }
+            if (!foundLevels) {
+                throw new IOException("Missing Levels array");
             }
             m_reader.beginArray();
             while (m_reader.hasNext()) {
                 LevelEntry le = readEntry();
                 m_levels.add(le);
             }
+            m_reader.endArray();
             m_reader.close();
-        } catch (IOException e) {
+        } catch (IOException | IllegalStateException e) {
             try {
                 m_reader.close();
             } catch (IOException e2) {
@@ -138,18 +147,19 @@ public class ChooseLevelAdaptor extends RecyclerView.Adapter<RecyclerView.ViewHo
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder vh, final int position) {
         ChooseLevelViewHolder clvh = (ChooseLevelViewHolder) vh;
-        int nbrItems = m_levels.size();
-        if (vh.getBindingAdapterPosition() < m_levels.size()) {
-            clvh.m_button.setText(m_levels.get(position).description);
-            clvh.m_button.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View v) {
-                    Intent intent = new Intent();
-                    intent.putExtra(Constants.KeySelectedLevel, m_levels.get(vh.getBindingAdapterPosition()).name);
-                    m_parentActivity.setResult(Activity.RESULT_OK, intent);
-                    m_parentActivity.finish();
+        clvh.m_button.setText(m_levels.get(position).description);
+        clvh.m_button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                int selected = vh.getBindingAdapterPosition();
+                if (selected == RecyclerView.NO_POSITION || selected >= m_levels.size()) {
+                    return;
                 }
-            });
-        }
+                Intent intent = new Intent();
+                intent.putExtra(Constants.KeySelectedLevel, m_levels.get(selected).name);
+                m_parentActivity.setResult(Activity.RESULT_OK, intent);
+                m_parentActivity.finish();
+            }
+        });
     }
 }
