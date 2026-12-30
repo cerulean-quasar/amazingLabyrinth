@@ -26,7 +26,7 @@ public class ByteBufferBuilder {
     private byte[] bytes;
     private int sizeOfData;
     public ByteBufferBuilder(int estimatedSize) {
-        bytes = new byte[estimatedSize];
+        bytes = new byte[estimatedSize == 0 ? 1 : estimatedSize];
         sizeOfData = 0;
     }
 
